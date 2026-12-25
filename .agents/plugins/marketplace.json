@@ -1,0 +1,20 @@
+{
+  "name": "acrho-local",
+  "interface": {
+    "displayName": "ACRHO"
+  },
+  "plugins": [
+    {
+      "name": "acrho",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

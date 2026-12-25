@@ -1,12 +1,54 @@
 # ACRHO pour Codex
 
-Paquet local pour le serveur MCP https://acrho.run/mcp.
+Plugin de consultation des courses, classements et résultats ACRHO. Le serveur distant est disponible à https://acrho.run/mcp.
 
-Le manifeste déclare une clé API envoyée dans X-API-KEY. Fournir la clé lors de la configuration de la connexion. Aucune clé n’est incluse dans ce paquet.
+## Installation depuis GitHub
 
-Pour le développement local, ajouter ce dossier à un catalogue de plugins Codex. Voir https://developers.openai.com/plugins/build/plugins pour les instructions de catalogue et d’installation.
+Avec une version récente de Codex CLI, ajouter le catalogue puis installer le plugin.
 
-Politique de confidentialité : https://acrho.run/confidentialite.html#en
+```powershell
+codex plugin marketplace add nDija/acrho-codex-plugin
+codex plugin add acrho@acrho-local
+codex plugin list
+```
 
-Les outils personnels nécessitent une clé API ACRHO valide. Les outils sont en lecture seule.
+Le nom du catalogue est `acrho-local`. Les fichiers du plugin se trouvent à la racine du dépôt. Redémarrer Codex ou ouvrir une nouvelle conversation après installation.
 
+## Authentification
+
+Le manifeste déclare une clé API transmise dans l’en-tête `X-API-KEY`. Les outils personnels nécessitent une clé ACRHO valide. Ne jamais ajouter la clé au dépôt ou la communiquer dans une conversation.
+
+Si la version de Codex ne propose pas de saisie de clé pour un serveur intégré au plugin, configurer le serveur MCP directement dans le fichier utilisateur `~/.codex/config.toml` avec une variable d’environnement.
+
+```toml
+[mcp_servers.acrho_run]
+url = "https://acrho.run/mcp"
+
+[mcp_servers.acrho_run.env_http_headers]
+X-API-KEY = "ACRHO_API_KEY"
+```
+
+Définir `ACRHO_API_KEY` dans l’environnement du processus qui lance Codex, puis redémarrer Codex. Si un serveur ACRHO est déjà configuré, le réutiliser et éviter de connecter deux fois le même serveur. Le serveur intégré au plugin peut être désactivé dans les paramètres du plugin si nécessaire.
+
+## Utilisation
+
+Exemples de demandes
+
+- Affiche mon classement ACRHO.
+- Liste les courses de la saison.
+- Affiche les statistiques de la saison 2026.
+
+Les outils sont en lecture seule. Le serveur limite le classement général au top 10 et les résultats d’une route au top 20.
+
+## Développement local
+
+```powershell
+codex plugin marketplace add .
+codex plugin add acrho@acrho-local
+```
+
+Le catalogue se trouve dans `.agents/plugins/marketplace.json`. Les manifestes sont `plugin.json` et `mcp.json`. Les instructions sont dans `skills/acrho/SKILL.md`.
+
+Politique de confidentialité https://acrho.run/confidentialite.html#en
+
+Documentation [OpenAI sur les plugins](https://developers.openai.com/plugins/build/plugins).
