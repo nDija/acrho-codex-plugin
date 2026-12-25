@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "acrho",
+  "version": "1.0.0",
+  "description": "Consultation des courses et résultats ACRHO.",
+  "homepage": "https://acrho.run",
+  "keywords": [
+    "running",
+    "acrho",
+    "courses"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ACRHO",
+        "shortDescription": "Courses et classements ACRHO",
+        "longDescription": "Consulte les saisons, courses, résultats et données personnelles ACRHO.",
+        "developerName": "ACRHO",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://acrho.run",
+        "privacyPolicyURL": "https://acrho.run/confidentialite.html#en",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "Affiche mon classement ACRHO.",
+          "Liste les courses de la saison."
+        ]
+      }
+    }
+  }
+}
