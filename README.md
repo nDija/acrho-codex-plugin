@@ -18,7 +18,7 @@ Il s’agit d’un catalogue GitHub installable par toute personne ayant accès 
 
 ## Authentification
 
-Le manifeste déclare une clé API transmise dans l’en-tête `X-API-KEY`. Les outils personnels nécessitent une clé ACRHO valide. Ne jamais ajouter la clé au dépôt ou la communiquer dans une conversation.
+Le manifeste déclare une clé API transmise dans l’en-tête `X-API-KEY`. Les outils personnels nécessitent une clé ACRHO valide. Ne jamais ajouter la clé au dépôt ou la communiquer dans une conversation. Le plugin inclut une compétence d'installation (`onboardingSkill`) qui demande la clé au premier lancement et guide sa configuration sécure (variable `ACRHO_API_KEY` ou `env_http_headers` dans `~/.codex/config.toml`).
 
 Si la version de Codex ne propose pas de saisie de clé pour un serveur intégré au plugin, configurer le serveur MCP directement dans le fichier utilisateur `~/.codex/config.toml` avec une variable d’environnement.
 
