@@ -32,6 +32,15 @@ X-API-KEY = "ACRHO_API_KEY"
 
 Définir `ACRHO_API_KEY` dans l’environnement du processus qui lance Codex, puis redémarrer Codex. Si un serveur ACRHO est déjà configuré, le réutiliser et éviter de connecter deux fois le même serveur. Le serveur intégré au plugin peut être désactivé dans les paramètres du plugin si nécessaire.
 
+### Obtenir une clé API
+1. Connecte-toi à https://acrho.run puis ouvre **Paramètres de ton compte** → section **« Assistant MCP »**.
+2. La clé n'est disponible que si le compte est lié et confirmé à un coureur ; sinon linke d'abord ton compte à un coureur (sinon les outils `my_*` restent désactivés).
+3. Clique sur **« Générer une clé API »** (nom de clé facultatif). Si une clé active existe, confirme la rotation : l'ancienne est révoquée.
+4. La clé est affichée **une seule fois** : copie-la immédiatement (« Copier ») et conserve-la, tu ne pourras plus la revoir.
+5. Utilise-la comme variable d'environnement (`ACRHO_API_KEY`) ou en-tête `X-API-KEY` ; ne la commite jamais.
+
+Tu verras ensuite tes clés (nom, création, dernière utilisation, expiration) et pourras les **révoquer** dans la même section. Une seule clé active à la fois.
+
 ## Utilisation
 
 Exemples de demandes
