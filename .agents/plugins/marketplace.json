@@ -1,5 +1,5 @@
 {
-  "name": "acrho-local",
+  "name": "acrho-plugins",
   "interface": {
     "displayName": "ACRHO"
   },
@@ -7,8 +7,9 @@
     {
       "name": "acrho",
       "source": {
-        "source": "local",
-        "path": "./"
+        "source": "url",
+        "url": "https://github.com/nDija/acrho-codex-plugin.git",
+        "ref": "main"
       },
       "policy": {
         "installation": "AVAILABLE",

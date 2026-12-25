@@ -8,11 +8,13 @@ Avec une version récente de Codex CLI, ajouter le catalogue puis installer le p
 
 ```powershell
 codex plugin marketplace add nDija/acrho-codex-plugin
-codex plugin add acrho@acrho-local
+codex plugin add acrho@acrho-plugins
 codex plugin list
 ```
 
-Le nom du catalogue est `acrho-local`. Les fichiers du plugin se trouvent à la racine du dépôt. Redémarrer Codex ou ouvrir une nouvelle conversation après installation.
+Le catalogue `acrho-plugins` récupère le plugin depuis le dépôt GitHub public, branche `main`. Redémarrer Codex ou ouvrir une nouvelle conversation après installation.
+
+Il s’agit d’un catalogue GitHub installable par toute personne ayant accès au dépôt. Une inscription au répertoire public de plugins OpenAI nécessite une soumission distincte. Les soumissions publiques de serveurs MCP distants n’acceptent pas les clés API fixes.
 
 ## Authentification
 
@@ -44,7 +46,7 @@ Les outils sont en lecture seule. Le serveur limite le classement général au t
 
 ```powershell
 codex plugin marketplace add .
-codex plugin add acrho@acrho-local
+codex plugin add acrho@acrho-plugins
 ```
 
 Le catalogue se trouve dans `.agents/plugins/marketplace.json`. Les manifestes sont `plugin.json` et `mcp.json`. Les instructions sont dans `skills/acrho/SKILL.md`.

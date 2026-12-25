@@ -1,7 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "acrho",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "repository": "https://github.com/nDija/acrho-codex-plugin",
   "description": "Consultation des courses et résultats ACRHO.",
   "homepage": "https://acrho.run",
   "keywords": [
